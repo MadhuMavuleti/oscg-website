@@ -1,0 +1,278 @@
+/* ==========================================================
+   Our Saviour Community Garden: shared styles
+   Used by BOTH the English pages and the Spanish pages (/es/).
+   Colors are defined once here. Change a color in this list and
+   it changes everywhere.
+   ========================================================== */
+
+:root {
+  --cream: #fbf6ec;       /* page background */
+  --cream-dark: #f1e7d3;  /* alternate section background */
+  --soil: #2b2118;        /* main text */
+  --soil-mid: #5a3e2b;    /* secondary text, borders */
+  --leaf: #2f5d3a;        /* headings, header bar */
+  --leaf-dark: #224530;   /* footer */
+  --leaf-light: #dfe9d8;  /* soft green panels */
+  --squash: #a4471a;      /* buttons / harvest accent */
+  --squash-dark: #7f3612; /* button hover */
+  --placeholder: #e6d8bd; /* photo placeholder box */
+  --todo-bg: #fff1b8;     /* [TODO] highlight */
+  --todo-border: #8a6d00;
+  --radius: 12px;
+  --max: 68rem;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-head: Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 112.5%; /* 18px base */ -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--soil);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  color: var(--leaf);
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+}
+h1 { font-size: clamp(1.9rem, 6vw, 2.8rem); }
+h2 { font-size: clamp(1.5rem, 4.5vw, 2rem); }
+h3 { font-size: 1.25rem; }
+p, ul, ol { margin: 0 0 1em; }
+
+a { color: var(--leaf); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--squash-dark); }
+
+:focus-visible {
+  outline: 3px solid var(--squash);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.1rem; }
+
+/* ---------- Skip link (keyboard users) ---------- */
+.skip-link {
+  position: absolute; left: 0.5rem; top: -4rem;
+  background: var(--soil); color: #fff; padding: 0.7rem 1rem;
+  border-radius: 0 0 8px 8px; z-index: 100; font-weight: 700;
+}
+.skip-link:focus { top: 0; color: #fff; }
+
+/* ---------- Header ---------- */
+.site-header { background: var(--leaf); color: #fff; }
+.header-top {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 0.5rem 1rem;
+  padding-top: 0.7rem; padding-bottom: 0.4rem;
+}
+.site-name {
+  display: flex; align-items: center; gap: 0.55rem;
+  color: #fff; text-decoration: none;
+  font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; line-height: 1.15;
+  min-height: 48px;
+}
+.site-name:hover { color: #fff; text-decoration: underline; }
+.site-name img { width: 40px; height: 40px; flex: none; }
+.site-name small { display: block; font-size: 0.8rem; font-weight: 400; font-family: var(--font-body); opacity: 0.95; }
+
+.lang-toggle { margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 0.25rem; }
+.lang-toggle a, .lang-toggle span {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 0.6rem;
+  color: #fff; border-radius: 8px;
+}
+.lang-toggle [aria-current] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.lang-toggle a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+.lang-toggle .sep { padding: 0; min-height: 0; opacity: 0.8; }
+
+.main-nav ul {
+  list-style: none; margin: 0 auto; padding: 0.3rem 1.1rem 0.8rem;
+  max-width: var(--max);
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+}
+.main-nav a {
+  display: inline-flex; align-items: center; min-height: 48px;
+  padding: 0 0.95rem; border-radius: 999px;
+  background: rgba(255,255,255,0.12); color: #fff;
+  text-decoration: none; font-weight: 600; font-size: 0.95rem;
+}
+.main-nav a:hover { background: rgba(255,255,255,0.2); color: #fff; }
+.main-nav a[aria-current="page"] { background: var(--cream); color: var(--leaf); }
+
+/* ---------- Sections ---------- */
+main { display: block; }
+.section { padding: 2.4rem 0; }
+.section.alt { background: var(--cream-dark); }
+.section.green { background: var(--leaf-light); }
+.lead { font-size: 1.2rem; }
+.page-intro { padding: 2rem 0 1rem; }
+
+/* Two columns on wider screens: text + photo */
+.split { display: grid; gap: 1.5rem; align-items: center; }
+@media (min-width: 800px) {
+  .split { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .split.flip > :first-child { order: 2; }
+}
+
+/* ---------- Hero ---------- */
+.hero { padding: 1.6rem 0 2rem; }
+.hero h1 { margin-bottom: 0.4em; }
+.hero .photo { margin-top: 1.4rem; }
+@media (min-width: 900px) {
+  .hero .photo { aspect-ratio: 21 / 9; }
+  .hero .photo img.art { object-position: 50% 85%; }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0.6rem 1.4rem;
+  background: var(--squash); color: #fff;
+  border: 2px solid var(--squash); border-radius: 999px;
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--squash-dark); border-color: var(--squash-dark); color: #fff; }
+.btn.secondary { background: transparent; color: var(--leaf); border-color: var(--leaf); }
+.btn.secondary:hover { background: var(--leaf); color: #fff; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.2rem 0 0; }
+
+/* ---------- Cards ---------- */
+.cards { display: grid; gap: 1.2rem; grid-template-columns: 1fr; padding: 0; list-style: none; }
+@media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .cards.three { grid-template-columns: repeat(3, 1fr); } }
+.card {
+  background: #fff; border: 1px solid #e2d6bf; border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.card .photo { border-radius: 0; }
+.card-body { padding: 1.1rem 1.2rem 1.3rem; flex: 1; display: flex; flex-direction: column; }
+.card-body > :last-child { margin-bottom: 0; }
+.card-body .btn { margin-top: auto; align-self: flex-start; }
+
+/* ---------- Compact lists (What We Grow, Get Involved), no photos ---------- */
+.compact-section { padding-top: 0.8rem; }
+.compact-list {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; gap: 0 2.5rem;
+}
+@media (min-width: 760px) { .compact-list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .compact-list.three { grid-template-columns: repeat(3, 1fr); } }
+.compact-list li {
+  position: relative; padding: 1rem 0 1rem 2.4rem;
+  border-top: 1px solid #e2d6bf;
+}
+.compact-list li::before {
+  content: ""; position: absolute; left: 0; top: 1.15rem;
+  width: 1.6rem; height: 1.6rem;
+  background: url("../images/art/icon-volunteer.svg") no-repeat center / contain;
+}
+.compact-list h3 { margin: 0 0 0.2rem; }
+.compact-list p { margin: 0; }
+.compact-list p + p { margin-top: 0.7rem; }
+.compact-list .btn { margin-top: 0.2rem; }
+
+/* ---------- Harvest numbers (home page) ----------
+   The numbers sit inside sentences, with a hand-drawn orange underline. */
+.harvest-grid { display: grid; gap: 1.6rem; align-items: center; }
+@media (min-width: 860px) { .harvest-grid { grid-template-columns: 3fr 2fr; gap: 3rem; } }
+.harvest-text {
+  font-family: var(--font-head);
+  font-size: clamp(1.25rem, 3.6vw, 1.6rem);
+  line-height: 1.55; max-width: 34em;
+}
+.harvest-text .num {
+  color: var(--leaf); font-weight: 700; white-space: nowrap;
+  padding-bottom: 0.18em;
+  background: url("../images/art/underline.svg") no-repeat left bottom / 100% 0.42em;
+}
+.harvest-figure { margin: 0; }
+.harvest-figure img { width: 100%; max-width: 360px; height: auto; display: block; }
+.harvest-figure figcaption {
+  margin-top: 0.7rem; padding-left: 0.9rem; max-width: 22em;
+  border-left: 4px solid var(--squash); font-size: 1rem;
+}
+
+/* ---------- Belief / ethos panel ---------- */
+.ethos {
+  background: var(--leaf); color: #fff; border-radius: var(--radius);
+  padding: 1.6rem 1.4rem;
+}
+.ethos h2 { color: #fff; }
+.ethos p { font-size: 1.15rem; margin: 0; }
+
+/* ---------- Photo slots ----------
+   Each <figure class="photo"> holds two images:
+     1. a plant drawing (images/art/NAME.svg), always underneath
+     2. the real photo (images/NAME.jpg), on top
+   Until the photo file exists, the drawing shows. To add a photo, save it
+   into /images with the exact filename. No code changes needed. */
+.photo {
+  position: relative; margin: 0; overflow: hidden;
+  border-radius: var(--radius);
+  aspect-ratio: 4 / 3;
+  background-color: var(--placeholder);
+}
+.photo.wide { aspect-ratio: 16 / 9; }
+.photo.tall { aspect-ratio: 3 / 4; }
+.photo img {
+  position: absolute; inset: 0; z-index: 1;
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.photo img.art { z-index: 0; }
+.photo.is-missing img:not(.art) { display: none; }
+
+/* ---------- Plant decorations ---------- */
+.page-intro h1::after, .hero h1::after {
+  content: ""; display: block; width: 160px; height: 24px; margin-top: 0.45rem;
+  background: url("../images/art/divider.svg") no-repeat left center / contain;
+}
+.card-icon { width: 64px; height: 64px; margin-bottom: 0.6rem; }
+
+/* ---------- [TODO] placeholders for missing facts ---------- */
+.todo {
+  background: var(--todo-bg); color: var(--soil);
+  border: 2px dashed var(--todo-border); border-radius: 6px;
+  padding: 0.05em 0.4em; font-weight: 600;
+}
+p.todo, div.todo { display: block; padding: 0.7rem 0.9rem; }
+
+/* ---------- Info list (Visit page) ---------- */
+.info { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.info li { padding: 0.9rem 0; border-bottom: 1px solid #e2d6bf; }
+.info li:first-child { border-top: 1px solid #e2d6bf; }
+.info strong { display: block; color: var(--leaf); font-family: var(--font-head); font-size: 1.1rem; }
+
+/* ---------- Map (loads only when tapped) ---------- */
+.map-box {
+  border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3;
+  background: var(--leaf-light); border: 1px solid #c9d8c0;
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  gap: 0.6rem; padding: 1rem; text-align: center;
+}
+.map-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+.map-box.loaded { padding: 0; }
+.small { font-size: 0.9rem; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--leaf-dark); color: #fff; padding: 3rem 0 2.4rem; margin-top: 0; position: relative; }
+.site-footer::before {
+  content: ""; position: absolute; top: 0.5rem; left: 0; right: 0; height: 32px;
+  background: url("../images/art/vine.svg") repeat-x left center / 120px 32px;
+}
+.site-footer a { color: #fff; }
+.site-footer a:hover { color: #ffe3c9; }
+.footer-grid { display: grid; gap: 1.2rem; }
+@media (min-width: 760px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+.site-footer h2 { color: #fff; font-size: 1.15rem; margin-bottom: 0.4em; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li a { display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer address { font-style: normal; }

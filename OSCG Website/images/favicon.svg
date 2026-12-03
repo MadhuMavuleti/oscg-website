@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Leaf">
+  <circle cx="32" cy="32" r="31" fill="#fbf6ec"/>
+  <path d="M15 47 C15 26 30 14 50 13 C50 34 38 49 17 49 Z" fill="#6a9a4b"/>
+  <path d="M15 49 C25 39 33 31 44 20" stroke="#2f5d3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M10 53 H54" stroke="#5a3e2b" stroke-width="4" stroke-linecap="round"/>
+</svg>
