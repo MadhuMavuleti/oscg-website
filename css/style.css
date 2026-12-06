@@ -82,7 +82,7 @@ a:hover { color: var(--squash-dark); }
   min-height: 48px;
 }
 .site-name:hover { color: #fff; text-decoration: underline; }
-.site-name img { width: 40px; height: 40px; flex: none; }
+.site-name img { width: 56px; height: 56px; flex: none; }
 .site-name small { display: block; font-size: 0.8rem; font-weight: 400; font-family: var(--font-body); opacity: 0.95; }
 
 .lang-toggle { margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 0.25rem; }
@@ -124,6 +124,13 @@ main { display: block; }
 }
 
 /* ---------- Hero ---------- */
+/* Big green logo: above the heading on phones, beside it on wider screens */
+.hero-intro { display: grid; gap: 1rem; align-items: center; }
+.hero-logo { width: 170px; height: auto; display: block; }
+@media (min-width: 760px) {
+  .hero-intro { grid-template-columns: 1fr 240px; gap: 2.5rem; }
+  .hero-logo { width: 240px; order: 2; }
+}
 .hero { padding: 1.6rem 0 2rem; }
 .hero h1 { margin-bottom: 0.4em; }
 .hero .photo { margin-top: 1.4rem; }
@@ -262,6 +269,10 @@ p.todo, div.todo { display: block; padding: 0.7rem 0.9rem; }
 .map-box.loaded { padding: 0; }
 .small { font-size: 0.9rem; }
 
+/* ---------- Coordinator contact (Visit page) ---------- */
+.coordinator { font-size: 1.15rem; margin: 0; }
+.coordinator a { font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; }
+
 /* ---------- Footer ---------- */
 .site-footer { background: var(--leaf-dark); color: #fff; padding: 3rem 0 2.4rem; margin-top: 0; position: relative; }
 .site-footer::before {
@@ -276,3 +287,6 @@ p.todo, div.todo { display: block; padding: 0.7rem 0.9rem; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li a { display: inline-flex; align-items: center; min-height: 44px; }
 .site-footer address { font-style: normal; }
+/* Required Texas nonprofit statement (small print, every page) */
+.footer-legal { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2); }
+.footer-legal .legal { font-size: 0.85rem; margin: 0 0 0.4rem; opacity: 0.95; }
