@@ -38,7 +38,7 @@ as `data-shot="PHOTO: …"`.
 | 2 | `home-pantry-produce.jpg` | Home | Crates or baskets of freshly picked produce ready to go to the food pantry | Landscape 4:3 | 1200 × 900 |
 | 3 | `about-church-grounds.jpg` | About | The garden with the Episcopal Church of Our Saviour building in view | Landscape 4:3 | 1200 × 900 |
 | 4 | `about-volunteers.jpg` | About | Adult volunteers working together in the garden (with their permission) | Landscape 4:3 | 1200 × 900 |
-| 5 | `support-plant-sale.jpg` | Support | Tables of potted plants at the March plant sale | Landscape 4:3 | 1200 × 900 |
+| 5 | `support-plant-sale.jpg` | Support | Tables of tomato plants at the March GICD Tomato Plant Sale | Landscape 4:3 | 1200 × 900 |
 | 6 | `visit-entrance.jpg` | Visit & Contact | The garden entrance or sign, so visitors know what to look for | Landscape 4:3 | 1200 × 900 |
 
 All 6 slots appear on both the English page and the matching Spanish page (`/es/`).
