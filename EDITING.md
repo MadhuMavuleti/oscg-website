@@ -26,7 +26,7 @@ The pages are written in HTML. Text sits **between** tags, which are the parts i
 **Change only the words between the tags. Don't delete or change anything inside `< >`.**
 
 ```html
-<p>Every March, the garden holds a plant sale.</p>
+<p>Every March, OSCG hosts the GICD Tomato Plant Sale.</p>
    ↑ change only these words ↑
 ```
 
@@ -155,10 +155,19 @@ words inside `alt="…"`. Do this on both the English and Spanish pages.
 
 ---
 
-## 7. Change the email address or Facebook link
+## 7. Change the email address, phone number, or Facebook link
 
 These appear in the **footer of all 12 pages** and on both Visit pages. Use the GitHub search box
-at the top of the repository to find every file that contains the old address, and change each one.
+at the top of the repository to find every file that contains the old address or number, and
+change each one.
+
+Phone numbers appear twice in each link, for example
+`<a href="tel:+12145645801">214-564-5801</a>`. Change both: the part after `tel:+1` (digits only,
+no dashes) and the number people see.
+
+The **nonprofit statement** (tax deductible, EIN) is in small print at the bottom of the footer on
+every page. On Spanish pages it appears in English with a Spanish translation below it. If it ever
+changes, update it in all 12 files.
 
 ---
 

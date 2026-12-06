@@ -34,7 +34,7 @@ To add photos, see **[images/SHOT-LIST.md](images/SHOT-LIST.md)**.
 | `404.html` | The "page not found" page (English and Spanish) |
 | `css/style.css` | Colors, fonts, and layout for every page, in both languages |
 | `js/main.js` | Small helper: shows the drawings when a photo is missing, and runs the "Show map" button. You don't need to edit it. |
-| `images/` | All photos, plus `SHOT-LIST.md` and the leaf icon `favicon.svg` |
+| `images/` | All photos, the garden logo (`logo-green.png`, `logo-cream.png`), the browser tab icons (`favicon-48.png`, `apple-touch-icon.png`), and `SHOT-LIST.md` |
 | `images/art/` | Plant drawings shown until real photos are added, plus small decorations (icons, leaf divider, footer vine). Don't delete them. |
 | `.nojekyll` | An empty file that tells GitHub Pages to publish the files as they are. Don't delete it. |
 
